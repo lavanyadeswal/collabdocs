@@ -1,21 +1,21 @@
-import { useState } from "react";
 import Navbar from "./components/Navbar";
 import DocumentList from "./components/DocumentList";
 import Editor from "./components/Editor";
 
 function App() {
-  const [selectedDocument, setSelectedDocument] = useState("");
-
   return (
-    <div style={{ padding: "40px", fontFamily: "Arial" }}>
+    <div className="min-h-screen bg-gray-100">
       <Navbar />
 
-      <DocumentList
-        selectedDocument={selectedDocument}
-        setSelectedDocument={setSelectedDocument}
-      />
+      <div className="max-w-7xl mx-auto p-8 flex gap-8">
+        <div className="w-[320px]">
+          <DocumentList />
+        </div>
 
-      <Editor selectedDocument={selectedDocument} />
+        <div className="flex-1">
+          <Editor />
+        </div>
+      </div>
     </div>
   );
 }
